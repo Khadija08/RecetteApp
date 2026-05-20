@@ -1,0 +1,34 @@
+﻿@page "/recettes/{Id:int}"
+@rendermode InteractiveServer
+@inject IRecetteService RecetteService
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+
+<PageTitle>Détail recette</PageTitle>
+<div class="container mt-4" style="max-width:700px">
+    @if (recette is null) { <p>Chargement...</p> }
+    else {
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>@recette.Nom</h2>
+            <div class="d-flex gap-2"><a href="recettes/edit/@recette.Id" class="btn btn-warning btn-sm">✏️</a><a href="recettes" class="btn btn-outline-secondary btn-sm">← Retour</a></div>
+        </div>
+        <span class="badge bg-primary me-2">@recette.Categorie</span><span class="badge bg-success">@recette.TypeCuisine</span>
+        <p class="text-muted mt-2">@recette.Description</p>
+        <div class="row g-3 mb-4 mt-1">
+            <div class="col-md-4"><div class="card text-center border-primary"><div class="card-body"><h3 class="text-primary">@recette.CaloriesTotal.ToString("F0")</h3><small class="text-muted">kcal total</small></div></div></div>
+            <div class="col-md-4"><div class="card text-center border-success"><div class="card-body"><h3 class="text-success">@recette.CaloriesParPersonne.ToString("F0")</h3><small class="text-muted">kcal/personne</small></div></div></div>
+            <div class="col-md-4"><div class="card text-center border-warning"><div class="card-body"><h3 class="text-warning">@recette.NbPersonnes</h3><small class="text-muted">personne(s)</small></div></div></div>
+        </div>
+        <h5>Ingrédients</h5>
+        <table class="table table-striped">
+            <thead><tr><th>Ingrédient</th><th>Quantité</th><th>Unité</th><th>Calories</th></tr></thead>
+            <tbody>@foreach (var ri in recette.RecetteIngredients){<tr><td>@ri.Ingredient?.Nom</td><td>@ri.Quantite</td><td>@ri.Ingredient?.Unite</td><td>@((ri.Quantite*(ri.Ingredient?.CaloriesParUnite??0)).ToString("F0")) kcal</td></tr>}</tbody>
+            <tfoot><tr class="table-dark"><td colspan="3"><strong>Total</strong></td><td><strong>@recette.CaloriesTotal.ToString("F0") kcal</strong></td></tr></tfoot>
+        </table>
+    }
+</div>
+@code {
+    [Parameter] public int Id { get; set; }
+    private Recette? recette;
+    protected override async Task OnInitializedAsync() => recette = await RecetteService.GetByIdAsync(Id);
+}

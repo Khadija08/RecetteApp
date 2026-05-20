@@ -1,0 +1,49 @@
+﻿@page "/recettes/create"
+@rendermode InteractiveServer
+@inject IRecetteService RecetteService
+@inject IIngredientService IngredientService
+@inject NavigationManager Nav
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+@using RecetteApp.Core.Enums
+
+<PageTitle>Nouvelle recette</PageTitle>
+<div class="container mt-4" style="max-width:700px">
+    <h2>➕ Nouvelle recette</h2>
+    <EditForm Model="recette" OnValidSubmit="Sauvegarder" FormName="CreateRecette">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="alert alert-danger" />
+        <div class="mb-3"><label class="form-label">Nom *</label><InputText class="form-control" @bind-Value="recette.Nom" /><ValidationMessage For="() => recette.Nom" /></div>
+        <div class="mb-3"><label class="form-label">Description</label><InputTextArea class="form-control" @bind-Value="recette.Description" rows="3" /></div>
+        <div class="row mb-3">
+            <div class="col-md-4"><label class="form-label">Personnes *</label><InputNumber class="form-control" @bind-Value="recette.NbPersonnes" /><ValidationMessage For="() => recette.NbPersonnes" /></div>
+            <div class="col-md-4"><label class="form-label">Catégorie *</label><InputSelect class="form-select" @bind-Value="recette.Categorie">@foreach (var cat in Enum.GetValues<Categorie>()){<option value="@cat">@cat</option>}</InputSelect></div>
+            <div class="col-md-4"><label class="form-label">Cuisine *</label><InputSelect class="form-select" @bind-Value="recette.TypeCuisine">@foreach (var tc in Enum.GetValues<TypeCuisine>()){<option value="@tc">@tc</option>}</InputSelect></div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center"><strong>Ingrédients</strong><button type="button" class="btn btn-sm btn-outline-primary" @onclick="AjouterIngredient">+ Ajouter</button></div>
+            <div class="card-body">
+                @foreach (var ligne in lignes) {
+                    <div class="row g-2 mb-2 align-items-center">
+                        <div class="col-md-6"><select class="form-select" @bind="ligne.IngredientId"><option value="0">-- Choisir --</option>@foreach (var ing in tousIngredients){<option value="@ing.Id">@ing.Nom (@ing.Unite)</option>}</select></div>
+                        <div class="col-md-4"><input type="number" class="form-control" placeholder="Quantité" @bind="ligne.Quantite" min="0.1" step="0.1" /></div>
+                        <div class="col-md-2"><button type="button" class="btn btn-sm btn-outline-danger w-100" @onclick="() => lignes.Remove(ligne)">✕</button></div>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="d-flex gap-2"><button type="submit" class="btn btn-primary">💾 Enregistrer</button><a href="recettes" class="btn btn-outline-secondary">Annuler</a></div>
+    </EditForm>
+</div>
+@code {
+    private Recette recette = new();
+    private List<Ingredient> tousIngredients = [];
+    private List<LigneIngredient> lignes = [];
+    private class LigneIngredient { public int IngredientId { get; set; } public double Quantite { get; set; } }
+    protected override async Task OnInitializedAsync() => tousIngredients = await IngredientService.GetAllAsync();
+    private void AjouterIngredient() => lignes.Add(new LigneIngredient());
+    private async Task Sauvegarder() {
+        recette.RecetteIngredients = lignes.Where(l => l.IngredientId > 0 && l.Quantite > 0).Select(l => new RecetteIngredient { IngredientId = l.IngredientId, Quantite = l.Quantite }).ToList();
+        await RecetteService.CreateAsync(recette); Nav.NavigateTo("/recettes");
+    }
+}

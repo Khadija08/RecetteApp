@@ -1,0 +1,51 @@
+﻿@page "/ingredients"
+@rendermode InteractiveServer
+@inject IIngredientService IngredientService
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+
+<PageTitle>Ingrédients</PageTitle>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🥕 Ingrédients</h2>
+        <a href="ingredients/create" class="btn btn-success">+ Nouvel ingrédient</a>
+    </div>
+    <input class="form-control mb-3" style="max-width:350px" placeholder="Rechercher..."
+           @bind="searchTerm" @oninput="@(async e => { searchTerm = e.Value?.ToString() ?? ""; await Charger(); })" />
+    @if (isLoading) { <p>Chargement...</p> }
+    else {
+        <table class="table table-hover">
+            <thead class="table-dark"><tr><th>Nom</th><th>Calories/unité</th><th>Unité</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody>
+                @foreach (var i in ingredients) {
+                    <tr><td>@i.Nom</td><td>@i.CaloriesParUnite kcal</td><td>@i.Unite</td><td>@i.Description</td>
+                    <td><a href="ingredients/edit/@i.Id" class="btn btn-sm btn-outline-warning me-1">✏️</a>
+                    <button class="btn btn-sm btn-outline-danger" @onclick="() => ConfirmerSuppression(i.Id)">🗑️</button></td></tr>
+                }
+            </tbody>
+        </table>
+        <p class="text-muted">@ingredients.Count ingrédient(s)</p>
+    }
+    @if (idASupprimer.HasValue) {
+        <div class="modal show d-block" style="background:rgba(0,0,0,0.5)">
+            <div class="modal-dialog"><div class="modal-content">
+                <div class="modal-header"><h5 class="modal-title">Confirmer</h5></div>
+                <div class="modal-body">Supprimer cet ingrédient ?</div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="() => idASupprimer = null">Annuler</button>
+                    <button class="btn btn-danger" @onclick="Supprimer">Supprimer</button>
+                </div>
+            </div></div>
+        </div>
+    }
+</div>
+@code {
+    private List<Ingredient> ingredients = [];
+    private bool isLoading = true;
+    private string searchTerm = "";
+    private int? idASupprimer;
+    protected override async Task OnInitializedAsync() => await Charger();
+    private async Task Charger() { isLoading = true; ingredients = await IngredientService.SearchAsync(searchTerm); isLoading = false; }
+    private void ConfirmerSuppression(int id) => idASupprimer = id;
+    private async Task Supprimer() { if (idASupprimer.HasValue) { await IngredientService.DeleteAsync(idASupprimer.Value); idASupprimer = null; await Charger(); } }
+}

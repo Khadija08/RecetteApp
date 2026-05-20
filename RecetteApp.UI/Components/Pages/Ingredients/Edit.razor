@@ -1,0 +1,33 @@
+﻿@page "/ingredients/edit/{Id:int}"
+@rendermode InteractiveServer
+@inject IIngredientService IngredientService
+@inject NavigationManager Nav
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+
+<PageTitle>Modifier ingrédient</PageTitle>
+<div class="container mt-4" style="max-width:500px">
+    <h2>✏️ Modifier ingrédient</h2>
+    @if (ingredient is null) { <p>Chargement...</p> }
+    else {
+        <EditForm Model="ingredient" OnValidSubmit="Sauvegarder" FormName="EditIngredient">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="alert alert-danger" />
+            <div class="mb-3"><label class="form-label">Nom *</label><InputText class="form-control" @bind-Value="ingredient.Nom" /><ValidationMessage For="() => ingredient.Nom" /></div>
+            <div class="mb-3"><label class="form-label">Calories par unité *</label><InputNumber class="form-control" @bind-Value="ingredient.CaloriesParUnite" /><ValidationMessage For="() => ingredient.CaloriesParUnite" /></div>
+            <div class="mb-3"><label class="form-label">Unité *</label>
+                <InputSelect class="form-select" @bind-Value="ingredient.Unite">
+                    <option value="g">g (gramme)</option><option value="ml">ml (millilitre)</option><option value="unité">unité</option><option value="cuillère">cuillère à soupe</option>
+                </InputSelect>
+            </div>
+            <div class="mb-3"><label class="form-label">Description</label><InputTextArea class="form-control" @bind-Value="ingredient.Description" rows="2" /></div>
+            <div class="d-flex gap-2"><button type="submit" class="btn btn-warning">💾 Mettre à jour</button><a href="ingredients" class="btn btn-outline-secondary">Annuler</a></div>
+        </EditForm>
+    }
+</div>
+@code {
+    [Parameter] public int Id { get; set; }
+    private Ingredient? ingredient;
+    protected override async Task OnInitializedAsync() => ingredient = await IngredientService.GetByIdAsync(Id);
+    private async Task Sauvegarder() { if (ingredient is null) return; await IngredientService.UpdateAsync(ingredient); Nav.NavigateTo("/ingredients"); }
+}

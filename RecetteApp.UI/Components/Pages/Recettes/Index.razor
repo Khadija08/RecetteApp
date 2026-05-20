@@ -1,0 +1,131 @@
+@page "/recettes"
+@rendermode InteractiveServer
+@inject IRecetteService RecetteService
+@inject NavigationManager Nav
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+@using RecetteApp.Core.Enums
+
+<PageTitle>Recettes</PageTitle>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📖 Recettes</h2>
+        <a href="recettes/create" class="btn btn-primary">+ Nouvelle recette</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <input class="form-control" placeholder="Rechercher..."
+                     @bind="searchTerm" @oninput="@(async e => { searchTerm = e.Value?.ToString() ?? ""; await OnFilter(); })" />
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" @bind="filtreCategorie" @bind:after="OnFilter">
+                        <option value="">Toutes catégories</option>
+                        @foreach (var cat in Enum.GetValues<Categorie>())
+                        {
+                            <option value="@cat">@cat</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" @bind="filtreTypeCuisine" @bind:after="OnFilter">
+                        <option value="">Tous types</option>
+                        @foreach (var tc in Enum.GetValues<TypeCuisine>())
+                        {
+                            <option value="@tc">@tc</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-secondary w-100" @onclick="ResetFiltres">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <p>Chargement...</p>
+    }
+    else if (!recettes.Any())
+    {
+        <div class="alert alert-info">Aucune recette trouvée.</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var r in recettes)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">@r.Nom</h5>
+                            <span class="badge bg-primary me-1">@r.Categorie</span>
+                            <span class="badge bg-success">@r.TypeCuisine</span>
+                            <p class="card-text text-muted small mt-2">@r.Description</p>
+                            <ul class="list-unstyled small">
+                                <li>👥 @r.NbPersonnes personne(s)</li>
+                                <li>🔥 @r.CaloriesTotal.ToString("F0") kcal total</li>
+                                <li>🍽️ @r.CaloriesParPersonne.ToString("F0") kcal/personne</li>
+                            </ul>
+                        </div>
+                        <div class="card-footer d-flex gap-2">
+                            <a href="recettes/@r.Id" class="btn btn-sm btn-outline-primary">Détails</a>
+                            <a href="recettes/edit/@r.Id" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <button class="btn btn-sm btn-outline-danger"
+                                    @onclick="() => ConfirmerSuppression(r.Id)">Supprimer</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <p class="text-muted mt-3">@recettes.Count recette(s)</p>
+    }
+
+    @if (idASupprimer.HasValue)
+    {
+        <div class="modal show d-block" style="background:rgba(0,0,0,0.5)">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header"><h5 class="modal-title">Confirmer</h5></div>
+                    <div class="modal-body">Voulez-vous vraiment supprimer cette recette ?</div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="() => idASupprimer = null">Annuler</button>
+                        <button class="btn btn-danger" @onclick="SupprimerRecette">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Recette> recettes = [];
+    private bool isLoading = true;
+    private string searchTerm = "";
+    private string filtreCategorie = "";
+    private string filtreTypeCuisine = "";
+    private int? idASupprimer;
+
+    protected override async Task OnInitializedAsync() => await Charger();
+
+    private async Task Charger()
+    {
+        isLoading = true;
+        Categorie? cat = Enum.TryParse<Categorie>(filtreCategorie, out var c) ? c : null;
+        TypeCuisine? tc = Enum.TryParse<TypeCuisine>(filtreTypeCuisine, out var t) ? t : null;
+        recettes = await RecetteService.SearchAsync(searchTerm, cat, tc);
+        isLoading = false;
+    }
+
+    private async Task OnFilter() => await Charger();
+    private async Task ResetFiltres() { searchTerm = ""; filtreCategorie = ""; filtreTypeCuisine = ""; await Charger(); }
+    private void ConfirmerSuppression(int id) => idASupprimer = id;
+    private async Task SupprimerRecette()
+    {
+        if (idASupprimer.HasValue) { await RecetteService.DeleteAsync(idASupprimer.Value); idASupprimer = null; await Charger(); }
+    }
+}

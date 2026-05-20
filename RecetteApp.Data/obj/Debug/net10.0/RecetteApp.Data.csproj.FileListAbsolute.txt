@@ -1,0 +1,17 @@
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Data.deps.json
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Data.runtimeconfig.json
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Data.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Data.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Core.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\bin\Debug\net10.0\RecetteApp.Core.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.csproj.AssemblyReference.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.AssemblyInfoInputs.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.AssemblyInfo.cs
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteA.84A5EFC7.Up2Date
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\refint\RecetteApp.Data.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\RecetteApp.Data.genruntimeconfig.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Data\obj\Debug\net10.0\ref\RecetteApp.Data.dll

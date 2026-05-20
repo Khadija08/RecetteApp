@@ -1,0 +1,238 @@
+/* ===== VARIABLES ===== */
+:root {
+    --primary: #2C3E7A;
+    --primary-light: #3D5199;
+    --accent: #E8A838;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --bg: #F4F6FB;
+    --card-bg: #FFFFFF;
+    --text: #2D3436;
+    --text-muted: #636E72;
+    --border: #E2E8F0;
+    --shadow: 0 2px 12px rgba(44,62,122,0.08);
+    --radius: 12px;
+}
+
+/* ===== BASE ===== */
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== SIDEBAR ===== */
+.navbar-dark {
+    background: linear-gradient(180deg, var(--primary) 0%, #1a2557 100%) !important;
+    border-bottom: 3px solid var(--accent);
+    padding: 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white !important;
+    letter-spacing: 0.5px;
+}
+
+.nav-scrollable {
+    background: linear-gradient(180deg, var(--primary) 0%, #1a2557 100%);
+    min-height: calc(100vh - 64px);
+    padding-top: 1rem;
+}
+
+.nav-item .nav-link {
+    color: rgba(255,255,255,0.75) !important;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link.active {
+    color: white !important;
+    background: rgba(255,255,255,0.15) !important;
+    padding-left: 1.5rem;
+}
+
+.nav-item .nav-link.active {
+    background: rgba(232,168,56,0.25) !important;
+    border-left: 3px solid var(--accent);
+}
+
+/* ===== CARDS ===== */
+.card {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--card-bg);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(44,62,122,0.14) !important;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%) !important;
+    color: white !important;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+    font-weight: 600;
+    padding: 0.9rem 1.2rem;
+    border: none !important;
+}
+
+.card-footer {
+    background: #F8FAFF !important;
+    border-top: 1px solid var(--border) !important;
+    border-radius: 0 0 var(--radius) var(--radius) !important;
+    padding: 0.7rem 1rem;
+}
+
+/* ===== BOUTONS ===== */
+.btn {
+    border-radius: 8px !important;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+
+.btn-primary:hover {
+    background: var(--primary-light) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(44,62,122,0.3) !important;
+}
+
+.btn-success {
+    background: var(--success) !important;
+    border-color: var(--success) !important;
+}
+
+.btn-warning {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: white !important;
+}
+
+.btn-danger {
+    background: var(--danger) !important;
+    border-color: var(--danger) !important;
+}
+
+/* ===== BADGES ===== */
+.badge {
+    border-radius: 20px !important;
+    padding: 5px 12px !important;
+    font-weight: 500 !important;
+}
+
+.badge.bg-primary { background: var(--primary) !important; }
+.badge.bg-success { background: var(--success) !important; }
+
+/* ===== TABLEAUX ===== */
+.table {
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.table thead th {
+    background: var(--primary) !important;
+    color: white !important;
+    font-weight: 600;
+    border: none !important;
+    padding: 0.9rem 1rem;
+}
+
+.table tbody tr {
+    transition: background 0.15s;
+}
+
+.table tbody tr:hover {
+    background: #EEF2FF !important;
+}
+
+.table-dark {
+    background: var(--primary) !important;
+}
+
+/* ===== FORMULAIRES ===== */
+.form-control, .form-select {
+    border-radius: 8px !important;
+    border: 1.5px solid var(--border) !important;
+    padding: 0.6rem 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(44,62,122,0.12) !important;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+/* ===== TITRES DE PAGE ===== */
+h2 {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+h5 {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ===== KPI CARDS ===== */
+.card.border-primary { border-top: 4px solid var(--primary) !important; }
+.card.border-success { border-top: 4px solid var(--success) !important; }
+.card.border-warning { border-top: 4px solid var(--accent) !important; }
+.card.border-danger  { border-top: 4px solid var(--danger) !important; }
+
+/* ===== MODAL ===== */
+.modal-content {
+    border-radius: var(--radius) !important;
+    border: none !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3) !important;
+}
+
+.modal-header {
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius) var(--radius) 0 0 !important;
+}
+
+/* ===== ALERTS ===== */
+.alert-danger {
+    border-radius: 8px !important;
+    border-left: 4px solid var(--danger) !important;
+}
+
+.alert-info {
+    border-radius: 8px !important;
+    border-left: 4px solid var(--primary) !important;
+    background: #EEF2FF !important;
+    color: var(--primary) !important;
+}
+
+/* ===== TOP ROW ===== */
+.top-row {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1.5rem;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }

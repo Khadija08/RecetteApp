@@ -1,0 +1,43 @@
+﻿@page "/dashboard"
+@rendermode InteractiveServer
+@inject IDashboardService DashboardService
+@inject IJSRuntime JS
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.DTOs
+
+<PageTitle>Dashboard</PageTitle>
+<div class="container mt-4">
+    <h2>📊 Tableau de bord analytique</h2>
+    @if (data is null) { <p>Chargement...</p> }
+    else {
+        <div class="row g-3 mb-4">
+            <div class="col-md-3"><div class="card text-center border-primary shadow-sm"><div class="card-body"><h2 class="text-primary">@data.TotalRecettes</h2><small class="text-muted">Recettes</small></div></div></div>
+            <div class="col-md-3"><div class="card text-center border-success shadow-sm"><div class="card-body"><h2 class="text-success">@data.TotalIngredients</h2><small class="text-muted">Ingrédients</small></div></div></div>
+            <div class="col-md-3"><div class="card text-center border-warning shadow-sm"><div class="card-body"><h2 class="text-warning">@data.MoyenneCalParPersonne.ToString("F0")</h2><small class="text-muted">kcal moy./pers.</small></div></div></div>
+            <div class="col-md-3"><div class="card text-center border-danger shadow-sm"><div class="card-body"><h2 class="text-danger">@data.CaloriesTotalesMax.ToString("F0")</h2><small class="text-muted">kcal max</small></div></div></div>
+        </div>
+        <div class="row g-4 mb-4">
+            <div class="col-md-6"><div class="card shadow-sm"><div class="card-header"><strong>Par catégorie</strong></div><div class="card-body"><canvas id="catChart" height="200"></canvas></div></div></div>
+            <div class="col-md-6"><div class="card shadow-sm"><div class="card-header"><strong>Par type de cuisine</strong></div><div class="card-body"><canvas id="cuisineChart" height="200"></canvas></div></div></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6"><div class="card shadow-sm"><div class="card-header"><strong>Calories moy. par catégorie</strong></div><div class="card-body"><canvas id="calChart" height="200"></canvas></div></div></div>
+            <div class="col-md-6"><div class="card shadow-sm"><div class="card-header"><strong>Top 5 recettes caloriques</strong></div><div class="card-body">
+                <table class="table table-sm"><thead><tr><th>Recette</th><th>Catégorie</th><th>kcal/pers.</th></tr></thead>
+                <tbody>@foreach (var r in data.Top5RecettesCaloriques){<tr><td>@r.Nom</td><td><span class="badge bg-primary">@r.Categorie</span></td><td><strong>@r.CaloriesParPersonne.ToString("F0")</strong></td></tr>}</tbody>
+                </table>
+            </div></div></div>
+        </div>
+    }
+</div>
+@code {
+    private DashboardDto? data;
+    protected override async Task OnInitializedAsync() => data = await DashboardService.GetDashboardAsync();
+    protected override async Task OnAfterRenderAsync(bool firstRender) {
+        if (firstRender && data is not null) {
+            await JS.InvokeVoidAsync("drawBarChart", "catChart", data.ParCategorie.Keys.ToArray(), data.ParCategorie.Values.ToArray(), "Recettes");
+            await JS.InvokeVoidAsync("drawBarChart", "cuisineChart", data.ParTypeCuisine.Keys.ToArray(), data.ParTypeCuisine.Values.ToArray(), "Recettes");
+            await JS.InvokeVoidAsync("drawBarChart", "calChart", data.CalMoyParCategorie.Keys.ToArray(), data.CalMoyParCategorie.Values.ToArray(), "kcal/pers.");
+        }
+    }
+}

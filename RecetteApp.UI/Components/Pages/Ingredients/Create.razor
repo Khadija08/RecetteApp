@@ -1,0 +1,28 @@
+﻿@page "/ingredients/create"
+@rendermode InteractiveServer
+@inject IIngredientService IngredientService
+@inject NavigationManager Nav
+@using RecetteApp.Core.Interfaces
+@using RecetteApp.Core.Models
+
+<PageTitle>Nouvel ingrédient</PageTitle>
+<div class="container mt-4" style="max-width:500px">
+    <h2>➕ Nouvel ingrédient</h2>
+    <EditForm Model="ingredient" OnValidSubmit="Sauvegarder" FormName="CreateIngredient">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="alert alert-danger" />
+        <div class="mb-3"><label class="form-label">Nom *</label><InputText class="form-control" @bind-Value="ingredient.Nom" /><ValidationMessage For="() => ingredient.Nom" /></div>
+        <div class="mb-3"><label class="form-label">Calories par unité *</label><InputNumber class="form-control" @bind-Value="ingredient.CaloriesParUnite" /><ValidationMessage For="() => ingredient.CaloriesParUnite" /></div>
+        <div class="mb-3"><label class="form-label">Unité *</label>
+            <InputSelect class="form-select" @bind-Value="ingredient.Unite">
+                <option value="g">g (gramme)</option><option value="ml">ml (millilitre)</option><option value="unité">unité</option><option value="cuillère">cuillère à soupe</option>
+            </InputSelect>
+        </div>
+        <div class="mb-3"><label class="form-label">Description</label><InputTextArea class="form-control" @bind-Value="ingredient.Description" rows="2" /></div>
+        <div class="d-flex gap-2"><button type="submit" class="btn btn-success">💾 Enregistrer</button><a href="ingredients" class="btn btn-outline-secondary">Annuler</a></div>
+    </EditForm>
+</div>
+@code {
+    private Ingredient ingredient = new();
+    private async Task Sauvegarder() { await IngredientService.CreateAsync(ingredient); Nav.NavigateTo("/ingredients"); }
+}

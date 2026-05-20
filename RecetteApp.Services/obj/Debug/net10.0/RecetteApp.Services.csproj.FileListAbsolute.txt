@@ -1,0 +1,17 @@
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Services.deps.json
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Services.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Services.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Core.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Data.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Core.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\bin\Debug\net10.0\RecetteApp.Data.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.csproj.AssemblyReference.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.AssemblyInfoInputs.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.AssemblyInfo.cs
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteA.1D4A5B02.Up2Date
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\refint\RecetteApp.Services.dll
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\RecetteApp.Services.pdb
+C:\Users\DELL\Downloads\RecetteApp_complet\RecetteApp\RecetteApp.Services\obj\Debug\net10.0\ref\RecetteApp.Services.dll
